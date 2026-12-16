@@ -298,14 +298,8 @@ systemctl restart readsb
 EOF
 chmod a+x /usr/local/bin/readsb-set-location
 
-
 echo --------------
 cd "$ipath"
-
-if [[ -z "$NO_TAR1090" ]] ; then
-    wget -O tar1090-install.sh https://raw.githubusercontent.com/wiedehopf/tar1090/master/install.sh
-    bash tar1090-install.sh /run/readsb
-fi
 
 if ! systemctl show readsb | grep 'ExecMainStatus=0' -qs; then
     echo --------------
@@ -316,7 +310,7 @@ if ! systemctl show readsb | grep 'ExecMainStatus=0' -qs; then
     if grep -qs -e 'Permission denied' journal.log; then
         echo "ERROR: readsb permission issue, please perform a reboot using this command: sudo reboot"
         echo "--------------"
-        echo "After the reboot, the webinterface will be available at http://$(ip route get 1.2.3.4 | grep -m1 -o -P 'src \K[0-9,.]*')/tar1090"
+        echo "After the reboot, readsb will be running without a UI or map."
     else
         echo "ERROR: readsb service didn't start."
         echo "       common issues: SDR not plugged in."
